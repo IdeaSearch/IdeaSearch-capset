@@ -116,7 +116,7 @@ def postprocess(
     idea: str,
 )-> str:
     
-    model = "Doubao-Seed-1.6-Vision"
+    model = "Deepseek-V3"
     
     postprocess_prompt_template = """
 你是一位顶级的 Python 算法工程师，你的任务是根据下面提供的“分析报告”和“新策略”，实现一个 Python 函数 `priority`。
@@ -182,7 +182,7 @@ def main():
     ideasearcher.set_evaluate_func(evaluate)
     ideasearcher.set_postprocess_func(postprocess)
 
-    ideasearcher.set_models(["Doubao-Seed-1.6-Vision"] * 10)
+    ideasearcher.set_models(["Deepseek-V3"] * 10)
     ideasearcher.set_model_temperatures([
         0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2
     ])
