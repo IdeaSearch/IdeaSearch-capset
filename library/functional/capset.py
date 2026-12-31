@@ -18,11 +18,13 @@ def rollout(
         current_point: tuple,
         history_points: list[tuple],
     )-> float:
-        try:
-            return priority_func(current_point, history_points)
-        except:
-            return 0.0
-    
+        # Invalid candidates must reach the evaluator's failure path. A zero
+        # fallback silently gives them the score of the constant baseline.
+        value = float(priority_func(current_point, history_points))
+        if not math.isfinite(value) or abs(value) > np.finfo(np.float32).max:
+            raise ValueError("priority must be finite and fit in float32")
+        return value
+
     all_vectors = np.array(list(product((0, 1, 2), repeat = dimension)), np.int32)
     capset_vectors = np.zeros((3 ** dimension, dimension), np.int32); capset_size = 0
 

@@ -48,13 +48,12 @@ def evaluate(
 
     try:
         
-        local_scope = {}
-        sandbox_global_scope = {
+        namespace = {
             "math": math,
             "np": np,
         }
-        exec(idea, sandbox_global_scope, local_scope)
-        original_priority_func = local_scope.get("priority")
+        exec(idea, namespace)
+        original_priority_func = namespace.get("priority")
         if not callable(original_priority_func):
             return 0.0, "Error: 'priority' function not found or not callable in the provided idea."
         def priority_func(current_point, _): # unused history points

@@ -50,13 +50,12 @@ def evaluate(
 
     try:
         
-        local_scope = {}
-        sandbox_global_scope = {
+        namespace = {
             "math": math,
             "np": np,
         }
-        exec(idea, sandbox_global_scope, local_scope)
-        priority_func = local_scope.get("priority")
+        exec(idea, namespace)
+        priority_func = namespace.get("priority")
         if not callable(priority_func):
             return 0.0, "Error: 'priority' function not found or not callable in the provided idea."
 
